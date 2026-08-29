@@ -1,0 +1,27 @@
+{% load cms_tags sekizai_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}MAGMAX{% endblock %}
+    </title>
+
+    {% render_block "css" %}
+</head>
+
+<body>
+
+    {% cms_toolbar %}
+
+    <main>
+        {% placeholder "content" %}
+    </main>
+
+    {% render_block "js" %}
+
+</body>
+</html>
