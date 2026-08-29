@@ -14,27 +14,26 @@ import os
 User = get_user_model()
 
 username = os.environ.get('DJANGO_ADMIN_USERNAME')
-email = os.environ.get('DJANGO_ADMIN_EMAIL', '')
+email = os.environ.get('DJANGO_ADMIN_EMAIL')
 password = os.environ.get('DJANGO_ADMIN_PASSWORD')
 
-print('Admin username configured:', username)
-print('Admin email configured:', email)
+if not username or not password:
+    raise Exception('DJANGO_ADMIN_USERNAME and DJANGO_ADMIN_PASSWORD must be set')
 
-if username and password:
-    user, created = User.objects.get_or_create(
-        username=username
-    )
+user, created = User.objects.get_or_create(
+    username=username,
+    defaults={
+        'email': email or '',
+        'is_staff': True,
+        'is_superuser': True,
+    }
+)
 
-    user.email = email
-    user.is_staff = True
-    user.is_superuser = True
-    user.set_password(password)
-    user.save()
+user.email = email or user.email
+user.is_staff = True
+user.is_superuser = True
+user.set_password(password)
+user.save()
 
-    if created:
-        print('ADMIN USER CREATED SUCCESSFULLY:', username)
-    else:
-        print('ADMIN USER UPDATED SUCCESSFULLY:', username)
-else:
-    print('ERROR: DJANGO_ADMIN_USERNAME or DJANGO_ADMIN_PASSWORD is missing')
+print('Production admin credentials configured successfully.')
 "
