@@ -1,45 +1,82 @@
 # MAGMAX Full-Stack Content Platform
 
-A content-driven full-stack web application built using **Django CMS, Django REST Framework, Next.js, React, TypeScript, and Tailwind CSS**.
+A content-driven full-stack web application built using **Django CMS, Django REST Framework, Next.js, React, TypeScript, PostgreSQL, and Tailwind CSS**.
 
-The project demonstrates how a modern Next.js frontend can consume content managed through a Django/Django CMS backend using REST APIs.
+The project demonstrates how a modern Next.js frontend consumes content managed through a Django/Django CMS backend using REST APIs.
 
 ---
 
 ## Project Overview
 
-The application provides a modern, responsive content platform where administrators can manage website content and articles through Django Admin/Django CMS.
+MAGMAX is a content-driven web application where administrators can manage website content, articles, categories, and media through the Django admin/CMS.
 
-The Next.js frontend consumes the backend REST APIs and renders the content in a responsive and SEO-friendly interface.
+The Next.js frontend consumes the REST APIs provided by Django and renders the content in a responsive and SEO-friendly interface.
 
-### Architecture
+### Key Features
+
+- Django CMS-based content management
+- Django REST Framework APIs
+- Article management
+- Category management
+- Publish/unpublish articles
+- Image/media management
+- Next.js and React frontend
+- Responsive UI using Tailwind CSS
+- Article listing and detail pages
+- Search and filtering
+- Pagination
+- PostgreSQL production database
+- Environment-based configuration
+- Production deployment using Render and Vercel
+
+---
+
+## Technology Stack
+
+### Backend
+
+- Python
+- Django
+- Django CMS
+- Django REST Framework
+- PostgreSQL
+- django-environ
+- WhiteNoise
+- Gunicorn
+
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+
+### Deployment
+
+- Backend: Render
+- Frontend: Vercel
+- Database: PostgreSQL
+- Source Control: GitHub
+
+---
+
+## Architecture
 
 ```text
-┌─────────────────────────────┐
-│        Django CMS           │
-│                             │
-│  Pages / Content / Images   │
-│  Articles / Categories      │
-└──────────────┬──────────────┘
-               │
-               │ REST API
-               ▼
-┌─────────────────────────────┐
-│   Django REST Framework     │
-│                             │
-│  Articles API               │
-│  Categories API             │
-│  CMS Content API            │
-└──────────────┬──────────────┘
-               │
-               │ HTTP / JSON
-               ▼
-┌─────────────────────────────┐
-│       Next.js Frontend      │
-│                             │
-│  Homepage                   │
-│  Articles                   │
-│  Article Details            │
-│  Search / Filtering         │
-│  Pagination                 │
-└─────────────────────────────┘
+                MAGMAX Full-Stack Application
+
+                         Next.js
+                      React Frontend
+                           |
+                           | HTTP / JSON
+                           v
+                 Django REST Framework
+                           |
+             +-------------+-------------+
+             |                           |
+             v                           v
+        Django CMS                  PostgreSQL
+             |
+       Articles / Categories
+       Pages / Content
+       Images / Media
